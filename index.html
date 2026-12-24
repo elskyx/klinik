@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="id" data-type="service">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<meta name="page-type" content="service">
+<meta name="site-kind" content="other">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<!-- CONTOH KARYA: Klinik Arunika adalah nama contoh. Ganti nama, dokter, jadwal, harga, dan kontak dengan data klinik Anda. -->
+<script>
+(function(){try{
+  var q=new URLSearchParams(location.search);
+  var t=q.get('theme')||localStorage.getItem('klinik-arunika-theme');
+  if(t!=='dark'&&t!=='light')t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+  document.documentElement.setAttribute('data-theme',t);
+  var l=q.get('lang')||localStorage.getItem('klinik-arunika-lang');
+  document.documentElement.setAttribute('lang',l==='en'?'en':'id');
+}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
+</script>
+<title>Klinik Arunika — Dokter Umum, Gigi &amp; Anak</title>
+<meta name="description" content="Contoh website klinik: layanan dokter umum, gigi, anak, dan laboratorium, jadwal praktik, dan formulir janji temu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@1,6..72,500;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* Palet 2+1: teal tua + krem hangat, aksen oranye bata hanya untuk CTA utama. */
+  :root{
+    --bg:#f7f4ed; --bg-2:#efe9dc; --surface:#fffdf8; --surface-2:#dce9e2;
+    --ink:#12312c; --ink-2:#0e3a34; --muted:#465c55; --line:#d8d2c2;
+    --accent:#b63f18; --accent-hover:#9c3513; --on-accent:#ffffff;
+    --header:rgba(247,244,237,.92);
+    --shadow:0 18px 40px rgba(18,49,44,.13);
+    --shadow-sm:0 8px 22px rgba(18,49,44,.10);
+    --radius:20px; --ease:cubic-bezier(.22,1,.36,1);
+  }
+  [data-theme="dark"]{
+    --bg:#0c2420; --bg-2:#0a1d1a; --surface:#12312c; --surface-2:#17423a;
+    --ink:#eaf2ee; --ink-2:#dce9e2; --muted:#a9beb5; --line:#245047;
+    --accent:#e07a4a; --accent-hover:#ea8c5f; --on-accent:#231006;
+    --header:rgba(12,36,32,.92);
+    --shadow:0 18px 40px rgba(0,0,0,.35);
+    --shadow-sm:0 8px 22px rgba(0,0,0,.30);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased;transition:background-color .3s var(--ease),color .3s var(--ease)}
+  h1,h2,h3{text-wrap:balance;line-height:1.12;letter-spacing:-.02em;color:var(--ink)}
+  p{text-wrap:pretty}
+  img,svg{display:block;max-width:100%}
+  a{color:inherit}
+  ::selection{background:var(--surface-2);color:var(--ink)}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+  .wrap{width:min(1140px,92%);margin-inline:auto}
+  section{padding:88px 0}
+  .skip{position:absolute;left:16px;top:-60px;z-index:100;background:var(--ink-2);color:#fff;padding:12px 18px;border-radius:10px;font-weight:700;text-decoration:none;transition:top .2s var(--ease)}
+  [data-theme="dark"] .skip{background:var(--surface-2);color:var(--ink)}
+  .skip:focus{top:14px}
+
+  .sample-strip{background:var(--ink-2);color:#eaf2ee;font-size:.86rem;font-weight:600;text-align:center;padding:9px 16px}
+  [data-theme="dark"] .sample-strip{background:#071613;color:#cfe0d8}
+  .sample-tag{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line);padding:2px 9px;border-radius:999px;vertical-align:middle}
+
+  header{position:sticky;top:0;z-index:50;background:var(--header);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 0}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-height:44px}
+  .brand-badge{width:44px;height:44px;border-radius:14px;background:var(--ink-2);color:#eaf2ee;display:grid;place-items:center;flex:none}
+  [data-theme="dark"] .brand-badge{background:var(--surface-2);color:var(--ink)}
+  .brand-name{font-weight:800;font-size:1.18rem;letter-spacing:-.02em;line-height:1.15}
+  .brand-name small{display:block;font-size:.74rem;font-weight:600;color:var(--muted);letter-spacing:0}
+  .nav-links{display:flex;gap:28px;align-items:center;list-style:none}
+  .nav-links a{text-decoration:none;font-weight:600;font-size:.94rem;position:relative;padding:6px 0}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
+  .nav-links a:hover::after{transform:scaleX(1)}
+  .nav-tools{display:flex;align-items:center;gap:10px}
+  .lang-toggle{display:flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+  .lang-toggle button{border:0;background:transparent;color:var(--muted);font:inherit;font-weight:700;font-size:.82rem;padding:9px 13px;cursor:pointer;min-height:40px;transition:background-color .2s var(--ease),color .2s var(--ease)}
+  .lang-toggle button[aria-pressed="true"]{background:var(--ink-2);color:#fff}
+  [data-theme="dark"] .lang-toggle button[aria-pressed="true"]{background:var(--surface-2);color:var(--ink)}
+  .icon-btn{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:transform .25s var(--ease),border-color .2s var(--ease)}
+  .icon-btn:hover{transform:translateY(-2px) rotate(8deg)}
+  .icon-btn:active{transform:scale(.94)}
+  .icon-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .icon-sun{display:none}
+  [data-theme="dark"] .icon-sun{display:block}
+  [data-theme="dark"] .icon-moon{display:none}
+  .nav-toggle{display:none;background:none;border:0;cursor:pointer;padding:10px;min-width:44px;min-height:44px}
+  .nav-toggle span{display:block;width:24px;height:2px;background:var(--ink);margin:5px auto;border-radius:2px;transition:transform .25s var(--ease),opacity .2s}
+  .nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+  /* Tombol animasi: fill sweep + panah meluncur + lift + press */
+  .btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;cursor:pointer;border:0;font:inherit;font-weight:700;font-size:.96rem;padding:14px 26px;border-radius:999px;min-height:52px;transition:transform .22s var(--ease),box-shadow .22s var(--ease),color .22s var(--ease),border-color .22s var(--ease)}
+  .btn::before{content:"";position:absolute;inset:0;z-index:-1;transform:scaleX(0);transform-origin:left;transition:transform .32s var(--ease)}
+  .btn:hover::before,.btn:focus-visible::before{transform:scaleX(1)}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+  .btn:active{transform:translateY(0) scale(.97)}
+  .btn .arrow{transition:transform .25s var(--ease);font-weight:800}
+  .btn:hover .arrow{transform:translateX(4px)}
+  .btn-accent{background:var(--accent);color:var(--on-accent)}
+  .btn-accent::before{background:var(--accent-hover)}
+  .btn-solid{background:var(--ink-2);color:#fff}
+  [data-theme="dark"] .btn-solid{background:var(--surface-2);color:var(--ink)}
+  .btn-solid::before{background:var(--ink)}
+  [data-theme="dark"] .btn-solid::before{background:#dce9e2}
+  .btn-outline{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+  .btn-outline::before{background:var(--ink-2)}
+  .btn-outline:hover{color:#fff}
+  [data-theme="dark"] .btn-outline::before{background:var(--surface-2)}
+  [data-theme="dark"] .btn-outline:hover{color:var(--ink)}
+  .btn-small{padding:10px 20px;min-height:44px;font-size:.9rem}
+
+  /* Hero: editorial split, panel jadwal sebagai visual utama */
+  .hero{padding:72px 0 84px;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+  .hero h1{font-size:clamp(2.6rem,5.6vw,4.4rem);font-weight:800;max-width:12ch}
+  .hero h1 em{font-family:"Newsreader",Georgia,serif;font-style:italic;font-weight:600;letter-spacing:-.01em}
+  .hero .lead{font-size:1.13rem;color:var(--muted);max-width:52ch;margin:22px 0 30px}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .hero-facts{display:flex;gap:34px;flex-wrap:wrap;margin-top:42px;padding-top:26px;border-top:1px solid var(--line)}
+  .hero-facts div strong{display:block;font-size:1.28rem;letter-spacing:-.02em}
+  .hero-facts div span{font-size:.86rem;color:var(--muted);font-weight:600}
+  .schedule-panel{background:var(--surface);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:28px;position:relative}
+  .schedule-panel::before{content:"";position:absolute;inset:auto -34px -34px auto;width:170px;height:170px;border-radius:50%;background:var(--surface-2);z-index:-1}
+  .panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:8px}
+  .panel-head h2{font-size:1.3rem}
+  .panel-head p{color:var(--muted);font-size:.92rem}
+  .slot-row{display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .slot-row:last-of-type{border-bottom:0}
+  .slot-time{font-weight:800;font-variant-numeric:tabular-nums;min-width:52px}
+  .slot-info{flex:1;min-width:0}
+  .slot-info strong{display:block;line-height:1.3}
+  .slot-info span{color:var(--muted);font-size:.9rem}
+  .slot-state{font-size:.78rem;font-weight:800;padding:4px 11px;border-radius:999px;background:var(--surface-2);color:var(--ink-2);white-space:nowrap}
+  .slot-state.full{background:var(--bg-2);color:var(--muted)}
+  .panel-foot{margin-top:18px}
+  .panel-foot .btn{width:100%}
+  .panel-note{font-size:.82rem;color:var(--muted);text-align:center;margin-top:12px}
+
+  .section-head{max-width:660px;margin-bottom:42px}
+  .section-head h2{font-size:clamp(1.9rem,4vw,2.7rem);font-weight:800;margin-bottom:12px}
+  .section-head p{color:var(--muted);font-size:1.02rem}
+  .band{background:var(--bg-2)}
+  [data-theme="dark"] .band{background:var(--bg-2)}
+
+  /* Layanan: baris editorial, bukan kartu ikon seragam */
+  .filter-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .chip{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;font-size:.9rem;padding:10px 18px;border-radius:999px;cursor:pointer;min-height:44px;transition:transform .2s var(--ease),background-color .2s,color .2s,border-color .2s}
+  .chip:hover{transform:translateY(-2px)}
+  .chip:active{transform:scale(.96)}
+  .chip[aria-pressed="true"]{background:var(--ink-2);border-color:var(--ink-2);color:#fff}
+  [data-theme="dark"] .chip[aria-pressed="true"]{background:var(--surface-2);border-color:var(--surface-2);color:var(--ink)}
+  .service-list{border-top:1px solid var(--line)}
+  .service-row{display:grid;grid-template-columns:1fr auto auto;gap:28px;align-items:center;padding:26px 6px;border-bottom:1px solid var(--line);transition:background-color .2s,padding-left .25s var(--ease)}
+  .service-row:hover{background:var(--surface);padding-left:16px}
+  .service-row[hidden]{display:none}
+  .service-row h3{font-size:1.22rem;margin-bottom:5px}
+  .service-row p{color:var(--muted);max-width:58ch;font-size:.96rem}
+  .service-meta{text-align:right;white-space:nowrap}
+  .service-meta strong{display:block;font-size:1.08rem;font-variant-numeric:tabular-nums}
+  .service-meta span{color:var(--muted);font-size:.86rem;font-weight:600}
+  .empty-state{display:none;text-align:center;padding:44px 20px;color:var(--muted)}
+  .empty-state.show{display:block}
+
+  /* Dokter contoh: baris daftar dengan inisial */
+  .doctor-list{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+  .doctor-row{display:flex;gap:18px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line)}
+  .avatar{width:58px;height:58px;border-radius:50%;background:var(--surface-2);color:var(--ink-2);display:grid;place-items:center;font-weight:800;font-size:1.05rem;flex:none;border:1px solid var(--line)}
+  .doctor-row h3{font-size:1.08rem}
+  .doctor-row p{color:var(--muted);font-size:.92rem}
+  .doctor-row .days{margin-left:auto;text-align:right;font-size:.86rem;font-weight:700;white-space:nowrap}
+  .doctor-row .days span{display:block;color:var(--muted);font-weight:600}
+
+  /* Jam praktik + lokasi */
+  .visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+  .hours{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  .hours th,.hours td{text-align:left;padding:13px 6px;border-bottom:1px solid var(--line);font-size:.98rem}
+  .hours th{font-weight:700}
+  .hours td{color:var(--muted);text-align:right}
+  .hours tr.today th,.hours tr.today td{color:var(--ink);font-weight:800}
+  .hours tr.today{background:var(--surface)}
+  .visit-card{background:var(--ink-2);color:#eaf2ee;border-radius:28px;padding:34px}
+  [data-theme="dark"] .visit-card{background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+  .visit-card h3{color:inherit;font-size:1.45rem;margin-bottom:12px}
+  .visit-card p{opacity:.86;margin-bottom:22px}
+  .visit-card .btn-outline{border-color:currentColor;color:inherit}
+  .visit-card .btn-outline::before{background:#eaf2ee}
+  .visit-card .btn-outline:hover{color:#0e3a34}
+  [data-theme="dark"] .visit-card .btn-outline:hover{color:var(--ink)}
+
+  /* Formulir janji temu */
+  .booking-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+  .booking-copy p{color:var(--muted);margin-bottom:18px;max-width:48ch}
+  .booking-steps{list-style:none;counter-reset:step;margin-top:26px}
+  .booking-steps li{counter-increment:step;display:flex;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-weight:600}
+  .booking-steps li::before{content:counter(step);width:32px;height:32px;flex:none;border-radius:50%;background:var(--surface-2);color:var(--ink-2);display:grid;place-items:center;font-weight:800;font-size:.9rem}
+  form.booking{background:var(--surface);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:32px}
+  .field{margin-bottom:20px}
+  .field label{display:block;font-weight:700;font-size:.92rem;margin-bottom:8px}
+  .field input,.field select,.field textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:13px 16px;min-height:52px;transition:border-color .2s,box-shadow .2s}
+  .field textarea{min-height:96px;resize:vertical}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--ink-2);box-shadow:0 0 0 3px var(--surface-2)}
+  .field .hint{font-size:.83rem;color:var(--muted);margin-top:6px}
+  .field .error{display:none;font-size:.86rem;font-weight:700;color:var(--accent);margin-top:6px}
+  [data-theme="dark"] .field .error{color:var(--accent)}
+  .field.invalid input,.field.invalid select{border-color:var(--accent)}
+  .field.invalid .error{display:block}
+  .time-chips{display:flex;gap:10px;flex-wrap:wrap}
+  .time-chip{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:700;padding:11px 18px;border-radius:999px;cursor:pointer;min-height:48px;font-variant-numeric:tabular-nums;transition:transform .2s var(--ease),background-color .2s,color .2s}
+  .time-chip:hover{transform:translateY(-2px)}
+  .time-chip:active{transform:scale(.95)}
+  .time-chip[aria-pressed="true"]{background:var(--ink-2);border-color:var(--ink-2);color:#fff}
+  [data-theme="dark"] .time-chip[aria-pressed="true"]{background:var(--surface-2);border-color:var(--surface-2);color:var(--ink)}
+  form.booking .btn{width:100%}
+  .form-note{font-size:.83rem;color:var(--muted);text-align:center;margin-top:14px}
+  .confirm{display:none;background:var(--surface-2);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:22px}
+  .confirm.show{display:block;animation:pop .35s var(--ease)}
+  @keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .confirm h3{margin-bottom:8px}
+  .confirm p{color:var(--muted);font-size:.95rem}
+  .confirm strong{color:var(--ink)}
+
+  /* FAQ */
+  .faq{max-width:820px}
+  details{border-bottom:1px solid var(--line)}
+  summary{cursor:pointer;font-weight:700;font-size:1.05rem;padding:22px 40px 22px 0;position:relative;list-style:none;min-height:44px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:1.5rem;font-weight:600;transition:transform .25s var(--ease)}
+  details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+  details p{color:var(--muted);padding:0 40px 24px 0;max-width:68ch}
+
+  footer{background:var(--ink-2);color:#dce9e2;padding:64px 0 34px}
+  [data-theme="dark"] footer{background:#071613}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:44px;margin-bottom:44px}
+  footer h3{color:#fff;font-size:1.25rem;margin-bottom:10px}
+  footer p,footer li{opacity:.85;font-size:.95rem}
+  footer ul{list-style:none}
+  footer li{margin-bottom:9px}
+  footer a{text-decoration:none}
+  footer a:hover{text-decoration:underline;text-underline-offset:4px}
+  .footer-base{border-top:1px solid rgba(220,233,226,.25);padding-top:24px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:.87rem;opacity:.85}
+
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  .hero .reveal{transition-delay:.05s}
+
+  @media (max-width:900px){
+    section{padding:64px 0}
+    .hero{padding:48px 0 64px}
+    .hero-grid,.visit-grid,.booking-grid{grid-template-columns:1fr;gap:40px}
+    .doctor-list{grid-template-columns:1fr}
+    .footer-grid{grid-template-columns:1fr 1fr}
+    .nav-links{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 4%;display:none}
+    .nav-links.open{display:flex}
+    .nav-links a{display:block;padding:14px 6px;border-bottom:1px solid var(--line)}
+    .nav-toggle{display:block}
+    .nav .btn{display:none}
+  }
+  @media (max-width:560px){
+    .hero h1{font-size:2.45rem}
+    .hero-actions .btn{width:100%}
+    .hero-facts{gap:22px}
+    .service-row{grid-template-columns:1fr;gap:10px}
+    .service-meta{text-align:left}
+    .service-row .btn{width:100%}
+    .doctor-row{flex-wrap:wrap}
+    .doctor-row .days{margin-left:76px;text-align:left}
+    .footer-grid{grid-template-columns:1fr}
+    form.booking{padding:24px 20px}
+    .schedule-panel{padding:22px 20px}
+    .brand-name small{display:none}
+    .brand-name{white-space:nowrap;font-size:.98rem}
+    .brand{gap:8px}
+    .brand-badge{width:38px;height:38px;border-radius:11px}
+    .nav{gap:8px}
+    .nav-tools{gap:6px}
+    .lang-toggle button{padding:8px 10px}
+    .icon-btn{width:40px;height:40px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Lewati ke konten</a>
+<div class="sample-strip" data-i18n="sampleStrip">Contoh karya — nama klinik, dokter, jadwal, dan harga di halaman ini adalah contoh.</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#" aria-label="Klinik Arunika">
+      <span class="brand-badge" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg>
+      </span>
+      <span class="brand-name">Klinik Arunika<small data-i18n="brandSub">Dokter umum · gigi · anak</small></span>
+    </a>
+    <nav aria-label="Utama">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#layanan" data-i18n="navServices">Layanan</a></li>
+        <li><a href="#dokter" data-i18n="navDoctors">Dokter</a></li>
+        <li><a href="#jadwal" data-i18n="navHours">Jadwal</a></li>
+        <li><a href="#faq" data-i18n="navFaq">Tanya jawab</a></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <div class="lang-toggle" role="group" aria-label="Bahasa / Language">
+        <button type="button" id="langId" aria-pressed="true">ID</button>
+        <button type="button" id="langEn" aria-pressed="false">EN</button>
+      </div>
+      <button type="button" class="icon-btn" id="themeToggle" data-i18n-aria="themeLabel" aria-label="Ganti mode gelap/terang">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2 19 19M19 5l-1.8 1.8M6.8 17.2 5 19"/></svg>
+      </button>
+      <a class="btn btn-accent btn-small" href="#janji"><span data-i18n="navBook">Buat janji</span><span class="arrow" aria-hidden="true">→</span></a>
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" data-i18n-aria="menuLabel" aria-label="Buka menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="reveal">
+        <h1><span data-i18n="heroTitleA">Berobat dekat rumah,</span> <em data-i18n="heroTitleB">tanpa antre lama.</em></h1>
+        <p class="lead" data-i18n="heroLead">Klinik Arunika melayani dokter umum, gigi, anak, dan laboratorium dalam satu tempat. Pilih jadwal dari rumah, datang sesuai jam janji Anda.</p>
+        <div class="hero-actions">
+          <a class="btn btn-accent" href="#janji"><span data-i18n="heroBook">Buat janji temu</span><span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-outline" href="#layanan"><span data-i18n="heroSee">Lihat layanan</span><span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+        <div class="hero-facts">
+          <div><strong>08.00–21.00</strong><span data-i18n="factHours">Buka setiap hari</span></div>
+          <div><strong>4</strong><span data-i18n="factServices">Layanan dalam satu klinik</span></div>
+          <div><strong data-i18n="factSameDay">Hari yang sama</strong><span data-i18n="factSameDaySub">Janji bisa untuk hari ini</span></div>
+        </div>
+      </div>
+
+      <div class="schedule-panel reveal" aria-labelledby="panelTitle">
+        <div class="panel-head">
+          <div>
+            <h2 id="panelTitle" data-i18n="panelTitle">Jadwal hari ini</h2>
+            <p data-i18n="panelSub">Slot contoh untuk tampilan demo.</p>
+          </div>
+          <span class="sample-tag" data-i18n="sample">Contoh</span>
+        </div>
+        <div class="slot-row">
+          <span class="slot-time">09.00</span>
+          <div class="slot-info"><strong data-i18n="slot1Name">Dokter umum</strong><span data-i18n="slot1Doc">dr. Sari Wulandari</span></div>
+          <span class="slot-state" data-i18n="slotOpen">Tersedia</span>
+        </div>
+        <div class="slot-row">
+          <span class="slot-time">10.30</span>
+          <div class="slot-info"><strong data-i18n="slot2Name">Dokter gigi</strong><span data-i18n="slot2Doc">drg. Bimo Prasetyo</span></div>
+          <span class="slot-state full" data-i18n="slotFull">Penuh</span>
+        </div>
+        <div class="slot-row">
+          <span class="slot-time">13.00</span>
+          <div class="slot-info"><strong data-i18n="slot3Name">Dokter anak</strong><span data-i18n="slot3Doc">dr. Nadia Rahma, Sp.A</span></div>
+          <span class="slot-state" data-i18n="slotOpen2">Tersedia</span>
+        </div>
+        <div class="slot-row">
+          <span class="slot-time">16.00</span>
+          <div class="slot-info"><strong data-i18n="slot4Name">Laboratorium</strong><span data-i18n="slot4Doc">Cek darah &amp; gula darah</span></div>
+          <span class="slot-state" data-i18n="slotOpen3">Tersedia</span>
+        </div>
+        <div class="panel-foot">
+          <a class="btn btn-solid" href="#janji"><span data-i18n="panelBook">Pilih jam janji</span><span class="arrow" aria-hidden="true">→</span></a>
+          <p class="panel-note" data-i18n="panelNote">Datang 10 menit sebelum jam janji untuk pendaftaran.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Layanan -->
+  <section id="layanan" class="band">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2 data-i18n="servicesTitle">Layanan klinik</h2>
+        <p data-i18n="servicesLead">Harga di bawah adalah contoh tampilan. Klinik dapat menggantinya dengan tarif resmi, termasuk ketentuan BPJS atau asuransi bila berlaku.</p>
+      </div>
+      <div class="filter-row" role="group" data-i18n-aria="filterLabel" aria-label="Saring layanan">
+        <button type="button" class="chip" data-filter="all" aria-pressed="true" data-i18n="filterAll">Semua</button>
+        <button type="button" class="chip" data-filter="umum" aria-pressed="false" data-i18n="filterGeneral">Umum</button>
+        <button type="button" class="chip" data-filter="gigi" aria-pressed="false" data-i18n="filterDental">Gigi</button>
+        <button type="button" class="chip" data-filter="anak" aria-pressed="false" data-i18n="filterChild">Anak</button>
+        <button type="button" class="chip" data-filter="lab" aria-pressed="false" data-i18n="filterLab">Laboratorium</button>
+      </div>
+      <div class="service-list" id="serviceList">
+        <article class="service-row reveal" data-cat="umum">
+          <div><h3 data-i18n="svc1Name">Konsultasi dokter umum</h3><p data-i18n="svc1Desc">Keluhan demam, batuk, nyeri, dan pemeriksaan kesehatan dasar. Termasuk resep dan surat keterangan bila diperlukan.</p></div>
+          <div class="service-meta"><strong>Rp75rb</strong><span data-i18n="svc1Meta">±20 menit · contoh</span></div>
+          <a class="btn btn-outline btn-small" href="#janji" data-book="umum"><span data-i18n="bookThis">Janji layanan ini</span><span class="arrow" aria-hidden="true">→</span></a>
+        </article>
+        <article class="service-row reveal" data-cat="umum">
+          <div><h3 data-i18n="svc2Name">Pemeriksaan tekanan darah &amp; gula</h3><p data-i18n="svc2Desc">Skrining cepat untuk kontrol rutin, dengan penjelasan hasil dan saran tindak lanjut dari dokter.</p></div>
+          <div class="service-meta"><strong>Rp35rb</strong><span data-i18n="svc2Meta">±10 menit · contoh</span></div>
+          <a class="btn btn-outline btn-small" href="#janji" data-book="umum"><span data-i18n="bookThis2">Janji layanan ini</span><span class="arrow" aria-hidden="true">→</span></a>
+        </article>
+        <article class="service-row reveal" data-cat="gigi">
+          <div><h3 data-i18n="svc3Name">Tambal &amp; cabut gigi</h3><p data-i18n="svc3Desc">Pemeriksaan gigi berlubang, penambalan, dan pencabutan dengan persetujuan tindakan sebelum dimulai.</p></div>
+          <div class="service-meta"><strong data-i18n="svc3Price">Mulai Rp150rb</strong><span data-i18n="svc3Meta">±45 menit · contoh</span></div>
+          <a class="btn btn-outline btn-small" href="#janji" data-book="gigi"><span data-i18n="bookThis3">Janji layanan ini</span><span class="arrow" aria-hidden="true">→</span></a>
+        </article>
+        <article class="service-row reveal" data-cat="gigi">
+          <div><h3 data-i18n="svc4Name">Pembersihan karang gigi</h3><p data-i18n="svc4Desc">Scaling dan poles untuk mengurangi karang dan noda, plus panduan perawatan gigi di rumah.</p></div>
+          <div class="service-meta"><strong>Rp200rb</strong><span data-i18n="svc4Meta">±40 menit · contoh</span></div>
+          <a class="btn btn-outline btn-small" href="#janji" data-book="gigi"><span data-i18n="bookThis4">Janji layanan ini</span><span class="arrow" aria-hidden="true">→</span></a>
+        </article>
+        <article class="service-row reveal" data-cat="anak">
+          <div><h3 data-i18n="svc5Name">Konsultasi dokter anak</h3><p data-i18n="svc5Desc">Demam, batuk pilek, tumbuh kembang, dan imunisasi sesuai jadwal yang dibawa orang tua.</p></div>
+          <div class="service-meta"><strong>Rp100rb</strong><span data-i18n="svc5Meta">±25 menit · contoh</span></div>
+          <a class="btn btn-outline btn-small" href="#janji" data-book="anak"><span data-i18n="bookThis5">Janji layanan ini</span><span class="arrow" aria-hidden="true">→</span></a>
+        </article>
+        <article class="service-row reveal" data-cat="lab">
+          <div><h3 data-i18n="svc6Name">Laboratorium dasar</h3><p data-i18n="svc6Desc">Cek darah lengkap, gula darah, dan kolesterol. Hasil contoh dikirim pada hari yang sama.</p></div>
+          <div class="service-meta"><strong data-i18n="svc6Price">Mulai Rp60rb</strong><span data-i18n="svc6Meta">±15 menit · contoh</span></div>
+          <a class="btn btn-outline btn-small" href="#janji" data-book="lab"><span data-i18n="bookThis6">Janji layanan ini</span><span class="arrow" aria-hidden="true">→</span></a>
+        </article>
+      </div>
+      <p class="empty-state" id="serviceEmpty" data-i18n="serviceEmpty">Tidak ada layanan pada kategori ini. Coba kategori lain, atau buat janji dan ceritakan kebutuhan Anda.</p>
+    </div>
+  </section>
+
+  <!-- Dokter -->
+  <section id="dokter">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2><span data-i18n="doctorsTitle">Dokter yang praktik</span> <span class="sample-tag" data-i18n="sample2">Contoh</span></h2>
+        <p data-i18n="doctorsLead">Nama dan jadwal berikut adalah contoh tampilan, bukan dokter sungguhan. Ganti dengan nama, foto, dan jadwal praktik resmi klinik Anda.</p>
+      </div>
+      <div class="doctor-list">
+        <div class="doctor-row reveal">
+          <span class="avatar" aria-hidden="true">SW</span>
+          <div><h3>dr. Sari Wulandari</h3><p data-i18n="doc1Role">Dokter umum</p></div>
+          <p class="days"><span data-i18n="doc1Days">Senin–Jumat</span>08.00–14.00</p>
+        </div>
+        <div class="doctor-row reveal">
+          <span class="avatar" aria-hidden="true">BP</span>
+          <div><h3>drg. Bimo Prasetyo</h3><p data-i18n="doc2Role">Dokter gigi</p></div>
+          <p class="days"><span data-i18n="doc2Days">Senin, Rabu, Jumat</span>10.00–18.00</p>
+        </div>
+        <div class="doctor-row reveal">
+          <span class="avatar" aria-hidden="true">NR</span>
+          <div><h3>dr. Nadia Rahma, Sp.A</h3><p data-i18n="doc3Role">Dokter anak</p></div>
+          <p class="days"><span data-i18n="doc3Days">Selasa, Kamis, Sabtu</span>13.00–19.00</p>
+        </div>
+        <div class="doctor-row reveal">
+          <span class="avatar" aria-hidden="true">DA</span>
+          <div><h3>dr. Dimas Aditya</h3><p data-i18n="doc4Role">Dokter umum</p></div>
+          <p class="days"><span data-i18n="doc4Days">Setiap hari</span>15.00–21.00</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Jadwal & kunjungan -->
+  <section id="jadwal" class="band">
+    <div class="wrap visit-grid">
+      <div class="reveal">
+        <div class="section-head" style="margin-bottom:24px">
+          <h2 data-i18n="hoursTitle">Jam praktik</h2>
+          <p data-i18n="hoursLead">Baris hari ini ditandai otomatis. Jam berikut contoh dan dapat diganti.</p>
+        </div>
+        <table class="hours" id="hoursTable">
+          <tbody>
+            <tr data-day="1"><th scope="row" data-i18n="dayMon">Senin</th><td>08.00–21.00</td></tr>
+            <tr data-day="2"><th scope="row" data-i18n="dayTue">Selasa</th><td>08.00–21.00</td></tr>
+            <tr data-day="3"><th scope="row" data-i18n="dayWed">Rabu</th><td>08.00–21.00</td></tr>
+            <tr data-day="4"><th scope="row" data-i18n="dayThu">Kamis</th><td>08.00–21.00</td></tr>
+            <tr data-day="5"><th scope="row" data-i18n="dayFri">Jumat</th><td>08.00–21.00</td></tr>
+            <tr data-day="6"><th scope="row" data-i18n="daySat">Sabtu</th><td>08.00–20.00</td></tr>
+            <tr data-day="0"><th scope="row" data-i18n="daySun">Minggu</th><td>09.00–17.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="visit-card reveal">
+        <h3 data-i18n="visitTitle">Kunjungi klinik</h3>
+        <p data-i18n="visitText">Alamat contoh: Jalan Arunika, kawasan Tanjungpinang. Ganti dengan alamat, peta, dan nomor kontak resmi klinik Anda. Untuk keadaan darurat, segera ke IGD rumah sakit terdekat.</p>
+        <a class="btn btn-outline" href="#janji"><span data-i18n="visitBook">Buat janji sebelum datang</span><span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Janji temu -->
+  <section id="janji">
+    <div class="wrap booking-grid">
+      <div class="booking-copy reveal">
+        <div class="section-head" style="margin-bottom:18px">
+          <h2 data-i18n="bookingTitle">Buat janji temu</h2>
+        </div>
+        <p data-i18n="bookingLead">Isi formulir contoh ini untuk melihat alurnya. Pada website klinik sungguhan, kiriman dapat diteruskan ke WhatsApp atau sistem pendaftaran klinik.</p>
+        <ol class="booking-steps">
+          <li data-i18n="step1">Pilih layanan dan jam yang tersedia</li>
+          <li data-i18n="step2">Klinik mengonfirmasi janji Anda</li>
+          <li data-i18n="step3">Datang 10 menit lebih awal untuk pendaftaran</li>
+        </ol>
+      </div>
+
+      <form class="booking reveal" id="bookingForm" novalidate>
+        <div class="field" id="fieldName">
+          <label for="patientName" data-i18n="formName">Nama pasien</label>
+          <input id="patientName" name="name" type="text" autocomplete="name" data-i18n-ph="formNamePh" placeholder="Contoh: Ayu Lestari">
+          <p class="error" data-i18n="formNameErr">Isi nama pasien terlebih dahulu.</p>
+        </div>
+        <div class="field" id="fieldService">
+          <label for="serviceSelect" data-i18n="formService">Layanan</label>
+          <select id="serviceSelect" name="service">
+            <option value="" data-i18n="formServicePh">Pilih layanan</option>
+            <option value="umum" data-i18n="optGeneral">Dokter umum</option>
+            <option value="gigi" data-i18n="optDental">Dokter gigi</option>
+            <option value="anak" data-i18n="optChild">Dokter anak</option>
+            <option value="lab" data-i18n="optLab">Laboratorium</option>
+          </select>
+          <p class="error" data-i18n="formServiceErr">Pilih salah satu layanan.</p>
+        </div>
+        <div class="field" id="fieldDate">
+          <label for="visitDate" data-i18n="formDate">Tanggal kunjungan</label>
+          <input id="visitDate" name="date" type="date">
+          <p class="error" data-i18n="formDateErr">Pilih tanggal kunjungan.</p>
+        </div>
+        <div class="field" id="fieldTime">
+          <label id="timeLabel" data-i18n="formTime">Jam janji</label>
+          <div class="time-chips" role="group" aria-labelledby="timeLabel" id="timeChips">
+            <button type="button" class="time-chip" data-time="09.00" aria-pressed="false">09.00</button>
+            <button type="button" class="time-chip" data-time="10.30" aria-pressed="false">10.30</button>
+            <button type="button" class="time-chip" data-time="13.00" aria-pressed="false">13.00</button>
+            <button type="button" class="time-chip" data-time="16.00" aria-pressed="false">16.00</button>
+            <button type="button" class="time-chip" data-time="19.00" aria-pressed="false">19.00</button>
+          </div>
+          <p class="error" data-i18n="formTimeErr">Pilih salah satu jam.</p>
+        </div>
+        <div class="field">
+          <label for="complaint" data-i18n="formNote">Keluhan singkat (boleh kosong)</label>
+          <textarea id="complaint" name="note" data-i18n-ph="formNotePh" placeholder="Contoh: demam sejak kemarin malam"></textarea>
+          <p class="hint" data-i18n="formNoteHint">Jangan tulis data sensitif pada demo ini.</p>
+        </div>
+        <button type="submit" class="btn btn-accent"><span data-i18n="formSubmit">Kirim permintaan janji</span><span class="arrow" aria-hidden="true">→</span></button>
+        <p class="form-note" data-i18n="formDemoNote">Demo: formulir ini tidak mengirim data ke mana pun.</p>
+        <div class="confirm" id="confirmBox" role="status" aria-live="polite">
+          <h3 data-i18n="confirmTitle">Permintaan janji tercatat (contoh)</h3>
+          <p id="confirmText"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="band">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2 data-i18n="faqTitle">Pertanyaan yang sering diajukan</h2>
+      </div>
+      <div class="faq reveal">
+        <details>
+          <summary data-i18n="faq1Q">Apakah bisa datang tanpa janji?</summary>
+          <p data-i18n="faq1A">Bisa, selama slot masih tersedia. Pasien dengan janji didahulukan sesuai jam yang dipilih, jadi membuat janji membantu Anda tidak menunggu lama.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq2Q">Apa yang perlu dibawa saat kunjungan pertama?</summary>
+          <p data-i18n="faq2A">Bawa kartu identitas dan, bila ada, kartu BPJS atau asuransi serta hasil pemeriksaan sebelumnya. Ketentuan ini contoh dan mengikuti kebijakan klinik Anda.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq3Q">Bagaimana cara mengubah atau membatalkan janji?</summary>
+          <p data-i18n="faq3A">Hubungi klinik melalui kontak resmi yang tercantum di website Anda, paling lambat dua jam sebelum jam janji, agar slot dapat diberikan ke pasien lain.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq4Q">Apakah halaman ini website klinik sungguhan?</summary>
+          <p data-i18n="faq4A">Bukan. Ini contoh karya untuk menunjukkan tampilan dan alur janji temu. Nama, dokter, jadwal, dan harga adalah contoh dan harus diganti sebelum digunakan.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>Klinik Arunika</h3>
+        <p data-i18n="footerAbout">Contoh website klinik oleh Zennn Dev. Nama, dokter, jadwal, dan harga adalah contoh tampilan.</p>
+      </div>
+      <div>
+        <h3 data-i18n="footerLinks">Tautan</h3>
+        <ul>
+          <li><a href="#layanan" data-i18n="footerServices">Layanan</a></li>
+          <li><a href="#dokter" data-i18n="footerDoctors">Dokter</a></li>
+          <li><a href="#janji" data-i18n="footerBook">Buat janji</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-i18n="footerContact">Kontak pembuat demo</h3>
+        <ul>
+          <li><a href="https://t.me/elskyyyx" rel="noopener">Telegram @elskyyyx</a></li>
+          <li><a href="https://www.instagram.com/zennndev.id" rel="noopener">Instagram @zennndev.id</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span data-i18n="footerBase">Contoh karya — bukan website klinik sungguhan.</span>
+      <span>Zennn Dev</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var dict={
+    id:{},
+    en:{
+      skip:"Skip to content",
+      sampleStrip:"Sample work — the clinic name, doctors, schedule, and prices on this page are examples.",
+      brandSub:"General · dental · child care",
+      navServices:"Services",navDoctors:"Doctors",navHours:"Hours",navFaq:"FAQ",navBook:"Book a visit",
+      themeLabel:"Toggle dark/light mode",menuLabel:"Open menu",
+      heroTitleA:"Care close to home,",heroTitleB:"without the long queue.",
+      heroLead:"Klinik Arunika brings general practice, dental, child care, and a laboratory together in one place. Pick a time from home and arrive for your appointment.",
+      heroBook:"Book an appointment",heroSee:"See services",
+      factHours:"Open every day",factServices:"Services in one clinic",factSameDay:"Same day",factSameDaySub:"Appointments for today",
+      panelTitle:"Today's schedule",panelSub:"Example slots for this demo.",sample:"Sample",sample2:"Sample",
+      slot1Name:"General practitioner",slot2Name:"Dentist",slot3Name:"Paediatrician",slot4Name:"Laboratory",slot4Doc:"Blood & blood-sugar tests",
+      slotOpen:"Available",slotOpen2:"Available",slotOpen3:"Available",slotFull:"Full",
+      panelBook:"Choose an appointment time",panelNote:"Arrive 10 minutes before your appointment to register.",
+      servicesTitle:"Clinic services",
+      servicesLead:"The prices below are display examples. A clinic can replace them with official rates, including BPJS or insurance terms where they apply.",
+      filterLabel:"Filter services",filterAll:"All",filterGeneral:"General",filterDental:"Dental",filterChild:"Child",filterLab:"Laboratory",
+      svc1Name:"General practitioner consultation",svc1Desc:"Fever, cough, pain, and basic health checks. Includes a prescription and a medical note when needed.",svc1Meta:"±20 min · sample",
+      svc2Name:"Blood pressure & blood-sugar check",svc2Desc:"A quick screening for routine monitoring, with the results explained and next steps advised by the doctor.",svc2Meta:"±10 min · sample",
+      svc3Name:"Tooth filling & extraction",svc3Desc:"Examination of cavities, fillings, and extractions, with your consent confirmed before treatment begins.",svc3Price:"From Rp150k",svc3Meta:"±45 min · sample",
+      svc4Name:"Dental scaling & polish",svc4Desc:"Scaling and polishing to reduce tartar and stains, plus guidance on caring for your teeth at home.",svc4Meta:"±40 min · sample",
+      svc5Name:"Paediatric consultation",svc5Desc:"Fever, coughs and colds, growth and development, and immunisation following the schedule parents bring.",svc5Meta:"±25 min · sample",
+      svc6Name:"Basic laboratory tests",svc6Desc:"Complete blood count, blood sugar, and cholesterol. Example results are sent the same day.",svc6Price:"From Rp60k",svc6Meta:"±15 min · sample",
+      bookThis:"Book this service",bookThis2:"Book this service",bookThis3:"Book this service",bookThis4:"Book this service",bookThis5:"Book this service",bookThis6:"Book this service",
+      serviceEmpty:"No services in this category. Try another category, or book a visit and tell us what you need.",
+      doctorsTitle:"Doctors on duty",
+      doctorsLead:"The names and schedules below are display examples, not real doctors. Replace them with your clinic's official names, photos, and practice hours.",
+      doc1Role:"General practitioner",doc2Role:"Dentist",doc3Role:"Paediatrician",doc4Role:"General practitioner",
+      doc1Days:"Monday–Friday",doc2Days:"Monday, Wednesday, Friday",doc3Days:"Tuesday, Thursday, Saturday",doc4Days:"Every day",
+      hoursTitle:"Practice hours",hoursLead:"Today's row is highlighted automatically. The hours below are examples and can be replaced.",
+      dayMon:"Monday",dayTue:"Tuesday",dayWed:"Wednesday",dayThu:"Thursday",dayFri:"Friday",daySat:"Saturday",daySun:"Sunday",
+      visitTitle:"Visit the clinic",
+      visitText:"Example address: Jalan Arunika, Tanjungpinang area. Replace this with your clinic's address, map, and official contact number. In an emergency, go to the nearest hospital emergency department.",
+      visitBook:"Book before you come",
+      bookingTitle:"Book an appointment",
+      bookingLead:"Fill in this example form to see the flow. On a real clinic website, submissions can be forwarded to the clinic's WhatsApp or registration system.",
+      step1:"Choose a service and an available time",step2:"The clinic confirms your appointment",step3:"Arrive 10 minutes early to register",
+      formName:"Patient name",formNamePh:"Example: Ayu Lestari",formNameErr:"Please enter the patient's name first.",
+      formService:"Service",formServicePh:"Choose a service",optGeneral:"General practitioner",optDental:"Dentist",optChild:"Paediatrician",optLab:"Laboratory",formServiceErr:"Please choose a service.",
+      formDate:"Visit date",formDateErr:"Please choose a visit date.",
+      formTime:"Appointment time",formTimeErr:"Please choose a time.",
+      formNote:"Brief complaint (optional)",formNotePh:"Example: fever since last night",formNoteHint:"Do not enter sensitive data in this demo.",
+      formSubmit:"Send appointment request",formDemoNote:"Demo: this form does not send data anywhere.",
+      confirmTitle:"Appointment request recorded (sample)",
+      faqTitle:"Frequently asked questions",
+      faq1Q:"Can I walk in without an appointment?",
+      faq1A:"Yes, as long as slots remain. Patients with appointments are seen at their chosen time first, so booking helps you avoid a long wait.",
+      faq2Q:"What should I bring on my first visit?",
+      faq2A:"Bring an ID card and, if you have them, your BPJS or insurance card and previous test results. This is example wording and follows your clinic's policy.",
+      faq3Q:"How do I change or cancel an appointment?",
+      faq3A:"Contact the clinic through the official contact details on your website, at least two hours before your appointment, so the slot can go to another patient.",
+      faq4Q:"Is this a real clinic website?",
+      faq4A:"No. This is sample work showing the layout and appointment flow. The name, doctors, schedule, and prices are examples and must be replaced before use.",
+      footerAbout:"Sample clinic website by Zennn Dev. The name, doctors, schedule, and prices are display examples.",
+      footerLinks:"Links",footerServices:"Services",footerDoctors:"Doctors",footerBook:"Book a visit",
+      footerContact:"Demo maker contact",
+      footerBase:"Sample work — not a real clinic website."
+    }
+  };
+  var confirmTpl={
+    id:function(n,s,d,t){return "Terima kasih, <strong>"+n+"</strong>. Permintaan janji <strong>"+s+"</strong> pada <strong>"+d+"</strong> pukul <strong>"+t+"</strong> tercatat sebagai contoh. Ini demo, jadi tidak ada data yang terkirim dan belum ada janji sungguhan.";},
+    en:function(n,s,d,t){return "Thank you, <strong>"+n+"</strong>. Your <strong>"+s+"</strong> appointment request for <strong>"+d+"</strong> at <strong>"+t+"</strong> is recorded as a sample. This is a demo, so no data was sent and no real appointment exists.";}
+  };
+  var serviceNames={
+    id:{umum:"dokter umum",gigi:"dokter gigi",anak:"dokter anak",lab:"laboratorium"},
+    en:{umum:"general practitioner",gigi:"dentist",anak:"paediatrician",lab:"laboratory"}
+  };
+
+  var root=document.documentElement;
+  var lang=root.getAttribute("lang")==="en"?"en":"id";
+  var originals={};
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    originals[el.getAttribute("data-i18n")]=el.innerHTML;
+  });
+  dict.id=originals;
+  var phOriginals={};
+  document.querySelectorAll("[data-i18n-ph]").forEach(function(el){
+    phOriginals[el.getAttribute("data-i18n-ph")]=el.getAttribute("placeholder")||"";
+  });
+  var ariaOriginals={};
+  document.querySelectorAll("[data-i18n-aria]").forEach(function(el){
+    ariaOriginals[el.getAttribute("data-i18n-aria")]=el.getAttribute("aria-label")||"";
+  });
+
+  function applyLang(next){
+    lang=next==="en"?"en":"id";
+    root.setAttribute("lang",lang);
+    try{localStorage.setItem("klinik-arunika-lang",lang);}catch(e){}
+    document.querySelectorAll("[data-i18n]").forEach(function(el){
+      var k=el.getAttribute("data-i18n");
+      if(dict[lang][k]!=null)el.innerHTML=dict[lang][k];
+    });
+    document.querySelectorAll("[data-i18n-ph]").forEach(function(el){
+      var k=el.getAttribute("data-i18n-ph");
+      var v=lang==="en"?(dict.en[k]||phOriginals[k]):phOriginals[k];
+      el.setAttribute("placeholder",v);
+    });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function(el){
+      var k=el.getAttribute("data-i18n-aria");
+      var v=lang==="en"?(dict.en[k]||ariaOriginals[k]):ariaOriginals[k];
+      el.setAttribute("aria-label",v);
+    });
+    document.getElementById("langId").setAttribute("aria-pressed",lang==="id"?"true":"false");
+    document.getElementById("langEn").setAttribute("aria-pressed",lang==="en"?"true":"false");
+    document.title=lang==="en"?"Klinik Arunika — General, Dental & Child Care":"Klinik Arunika — Dokter Umum, Gigi & Anak";
+  }
+  document.getElementById("langId").addEventListener("click",function(){applyLang("id");});
+  document.getElementById("langEn").addEventListener("click",function(){applyLang("en");});
+  if(lang==="en")applyLang("en");
+
+  var themeBtn=document.getElementById("themeToggle");
+  themeBtn.addEventListener("click",function(){
+    var next=root.getAttribute("data-theme")==="dark"?"light":"dark";
+    root.setAttribute("data-theme",next);
+    try{localStorage.setItem("klinik-arunika-theme",next);}catch(e){}
+  });
+
+  var navToggle=document.getElementById("navToggle");
+  var navLinks=document.getElementById("navLinks");
+  navToggle.addEventListener("click",function(){
+    var open=navLinks.classList.toggle("open");
+    navToggle.setAttribute("aria-expanded",open?"true":"false");
+  });
+  navLinks.querySelectorAll("a").forEach(function(a){
+    a.addEventListener("click",function(){
+      navLinks.classList.remove("open");
+      navToggle.setAttribute("aria-expanded","false");
+    });
+  });
+
+  /* Saring layanan */
+  var chips=document.querySelectorAll("[data-filter]");
+  var rows=document.querySelectorAll(".service-row");
+  var empty=document.getElementById("serviceEmpty");
+  chips.forEach(function(chip){
+    chip.addEventListener("click",function(){
+      chips.forEach(function(c){c.setAttribute("aria-pressed","false");});
+      chip.setAttribute("aria-pressed","true");
+      var f=chip.getAttribute("data-filter"),shown=0;
+      rows.forEach(function(row){
+        var show=f==="all"||row.getAttribute("data-cat")===f;
+        row.hidden=!show;
+        if(show)shown++;
+      });
+      empty.classList.toggle("show",shown===0);
+    });
+  });
+
+  /* Tombol layanan mengisi pilihan formulir */
+  var serviceSelect=document.getElementById("serviceSelect");
+  document.querySelectorAll("[data-book]").forEach(function(a){
+    a.addEventListener("click",function(){
+      serviceSelect.value=a.getAttribute("data-book");
+      document.getElementById("fieldService").classList.remove("invalid");
+    });
+  });
+
+  /* Tandai hari ini */
+  var today=new Date().getDay();
+  document.querySelectorAll("#hoursTable tr[data-day]").forEach(function(tr){
+    if(Number(tr.getAttribute("data-day"))===today)tr.classList.add("today");
+  });
+
+  /* Pilihan jam */
+  var selectedTime="";
+  var timeChips=document.querySelectorAll(".time-chip");
+  timeChips.forEach(function(chip){
+    chip.addEventListener("click",function(){
+      timeChips.forEach(function(c){c.setAttribute("aria-pressed","false");});
+      chip.setAttribute("aria-pressed","true");
+      selectedTime=chip.getAttribute("data-time");
+      document.getElementById("fieldTime").classList.remove("invalid");
+    });
+  });
+
+  /* Tanggal minimal hari ini */
+  var dateInput=document.getElementById("visitDate");
+  var now=new Date();
+  var iso=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
+  dateInput.min=iso;
+
+  function esc(s){return s.replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  var form=document.getElementById("bookingForm");
+  form.addEventListener("submit",function(ev){
+    ev.preventDefault();
+    var name=document.getElementById("patientName").value.trim();
+    var service=serviceSelect.value;
+    var date=dateInput.value;
+    var ok=true;
+    function mark(id,bad){document.getElementById(id).classList.toggle("invalid",bad);if(bad)ok=false;}
+    mark("fieldName",!name);
+    mark("fieldService",!service);
+    mark("fieldDate",!date);
+    mark("fieldTime",!selectedTime);
+    var box=document.getElementById("confirmBox");
+    if(!ok){box.classList.remove("show");return;}
+    var d=new Date(date+"T00:00:00");
+    var dateText=d.toLocaleDateString(lang==="en"?"en-GB":"id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+    document.getElementById("confirmText").innerHTML=confirmTpl[lang](esc(name),esc(serviceNames[lang][service]||service),esc(dateText),esc(selectedTime));
+    box.classList.add("show");
+    box.scrollIntoView({behavior:"smooth",block:"nearest"});
+  });
+
+  /* Reveal saat scroll */
+  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var reveals=document.querySelectorAll(".reveal");
+  if(reduce||!("IntersectionObserver" in window)){
+    reveals.forEach(function(el){el.classList.add("in");});
+  }else{
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){entry.target.classList.add("in");io.unobserve(entry.target);}
+      });
+    },{threshold:.12});
+    reveals.forEach(function(el){io.observe(el);});
+    /* Jaring pengaman: elemen yang sudah terlihat tidak boleh tetap tersembunyi. */
+    setTimeout(function(){
+      reveals.forEach(function(el){
+        var r=el.getBoundingClientRect();
+        if(r.top<window.innerHeight&&r.bottom>0)el.classList.add("in");
+      });
+    },900);
+  }
+})();
+</script>
+</body>
+</html>
