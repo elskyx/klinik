@@ -446,6 +446,62 @@
     .nav-tools,.filter-row,form.booking .btn,.booking-note{display:none}
     section{padding:36px 0}
   }
+
+  /* ===== Fix hover 25 Des: teks tidak pernah putih di atas latar terang =====
+     Latar hover dipasang juga sebagai background-color (bukan hanya sweep
+     ::before), jadi teks tetap terbaca walau animasi sweep belum menutup. */
+  .btn{transition:transform .22s var(--ease),box-shadow .22s var(--ease),color .22s var(--ease),background-color .22s var(--ease),border-color .22s var(--ease)}
+  .btn-accent:hover,.btn-accent:focus-visible{background:var(--accent-hover);color:var(--on-accent)}
+  .btn-solid:hover,.btn-solid:focus-visible{background:var(--ink);color:#fff}
+  [data-theme="dark"] .btn-solid:hover,[data-theme="dark"] .btn-solid:focus-visible{background:#dce9e2;color:#0e3a34}
+  .btn-outline:hover,.btn-outline:focus-visible{background:var(--ink-2);border-color:var(--ink-2);color:#fff}
+  [data-theme="dark"] .btn-outline:hover,[data-theme="dark"] .btn-outline:focus-visible{background:var(--surface-2);border-color:var(--surface-2);color:var(--ink)}
+  .visit-card .btn-outline:hover,.visit-card .btn-outline:focus-visible{background:#eaf2ee;border-color:#eaf2ee;color:#0e3a34}
+  [data-theme="dark"] .visit-card .btn-outline:hover,[data-theme="dark"] .visit-card .btn-outline:focus-visible{background:#eaf2ee;border-color:#eaf2ee;color:#0e3a34}
+  [data-theme="dark"] details[open] .faq-icon{color:#0e3a34}
+  /* Polish hover kontrol kecil */
+  .chip:hover,.time-chip:hover{border-color:var(--ink-2);background:var(--surface-2);color:var(--ink)}
+  [data-theme="dark"] .chip:hover,[data-theme="dark"] .time-chip:hover{border-color:var(--surface-2)}
+  .chip[aria-pressed="true"]:hover{background:var(--ink);color:#fff}
+  [data-theme="dark"] .chip[aria-pressed="true"]:hover{background:#dce9e2;color:#0e3a34}
+  .time-chip[aria-pressed="true"]:hover{background:var(--ink);color:#fff}
+  [data-theme="dark"] .time-chip[aria-pressed="true"]:hover{background:#dce9e2;color:#0e3a34}
+  .time-chip:disabled:hover{background:var(--bg);color:var(--ink);border-color:var(--line)}
+  .lang-toggle button:hover{background:var(--surface-2);color:var(--ink)}
+  .lang-toggle button[aria-pressed="true"]:hover{background:var(--ink);color:#fff}
+  [data-theme="dark"] .lang-toggle button[aria-pressed="true"]:hover{background:#dce9e2;color:#0e3a34}
+  .icon-btn:hover{border-color:var(--ink-2);background:var(--surface-2);color:var(--ink)}
+  summary:hover{color:var(--ink-2)}
+  [data-theme="dark"] summary:hover{color:#fff}
+
+  /* ===== Polish FAQ 25 Des: kartu bernomor, buka halus, bukan baris kaku ===== */
+  :root{interpolate-size:allow-keywords}
+  .faq{gap:16px 20px;align-items:start;counter-reset:faq}
+  .faq details{counter-increment:faq;position:relative;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:4px 6px;transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .25s var(--ease),background-color .25s var(--ease)}
+  .faq details::before{content:counter(faq,decimal-leading-zero);position:absolute;left:20px;top:24px;font-size:.78rem;font-weight:800;letter-spacing:.06em;color:var(--ink-2);background:var(--surface-2);border-radius:999px;padding:3px 9px;line-height:1.5}
+  [data-theme="dark"] .faq details::before{color:var(--ink)}
+  .faq details:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm);border-color:var(--surface-2)}
+  .faq details[open]{border-color:var(--surface-2);box-shadow:var(--shadow-sm)}
+  .faq summary{padding:20px 64px 20px 76px;line-height:1.4;font-size:1.02rem;border-radius:16px}
+  .faq summary:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+  .faq details p{padding:2px 64px 22px 76px;font-size:.97rem}
+  .faq .faq-icon{right:18px;background:var(--bg);border-color:var(--line)}
+  .faq details[open] .faq-icon{transform:rotate(45deg);background:var(--ink-2);border-color:var(--ink-2);color:#fff}
+  [data-theme="dark"] .faq details[open] .faq-icon{background:#dce9e2;border-color:#dce9e2;color:#0e3a34}
+  .faq summary:hover .faq-icon{transform:scale(1.08);background:var(--surface-2)}
+  .faq details[open] summary:hover .faq-icon{transform:rotate(45deg) scale(1.08);background:var(--ink-2)}
+  [data-theme="dark"] .faq details[open] summary:hover .faq-icon{background:#dce9e2}
+  .faq details::details-content{height:0;overflow:clip;transition:height .38s var(--ease),content-visibility .38s allow-discrete}
+  .faq details[open]::details-content{height:auto}
+  .faq details[open] p{animation:faqIn .38s var(--ease) both}
+  @keyframes faqIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+  section[id]{scroll-margin-top:92px}
+  @media (max-width:560px){
+    .faq summary{padding:18px 58px 18px 64px;font-size:.98rem}
+    .faq details p{padding:0 20px 20px 64px}
+    .faq details::before{left:14px;top:21px}
+    .faq .faq-icon{right:12px;width:32px;height:32px}
+  }
 </style>
 </head>
 <body>
@@ -807,9 +863,10 @@
     <div class="wrap">
       <div class="section-head reveal">
         <h2 data-i18n="faqTitle">Pertanyaan yang sering diajukan</h2>
+        <p data-i18n="faqLead">Jawaban singkat sebelum Anda datang. Ketentuan di bawah ini contoh dan mengikuti kebijakan klinik Anda.</p>
       </div>
       <div class="faq reveal">
-        <details>
+        <details open>
           <summary data-i18n="faq1Q">Apakah bisa datang tanpa janji?<span class="faq-icon" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
           <p data-i18n="faq1A">Bisa, selama slot masih tersedia. Pasien dengan janji didahulukan sesuai jam yang dipilih, jadi membuat janji membantu Anda tidak menunggu lama.</p>
         </details>
@@ -924,6 +981,7 @@
       formSubmit:"Send appointment request",formDemoNote:"Demo: this form does not send data anywhere.",
       confirmTitle:"Appointment request recorded (sample)",
       faqTitle:"Frequently asked questions",
+      faqLead:"Short answers before you visit. The terms below are examples and follow your clinic's policy.",
       faq1Q:"Can I walk in without an appointment?<svg class=\"ic\" style=\"display:none\"></svg>",
       faq1A:"Yes, as long as slots remain. Patients with appointments are seen at their chosen time first, so booking helps you avoid a long wait.",
       faq2Q:"What should I bring on my first visit?<svg class=\"ic\" style=\"display:none\"></svg>",
